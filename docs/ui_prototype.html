@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sun / Cloud Signaler — UI prototype</title>
+<style>
+  :root {
+    --bg: #0e1320;
+    --card: #161d33;
+    --text: #eef1f7;
+    --muted: #8a93a8;
+    --sun: #f6c453;
+    --cloud: #98a8c0;
+    --accent: #5b8def;
+    --good: #4caf50;
+    --bad: #f25c5c;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+  }
+  .wrap {
+    width: 100%;
+    max-width: 880px;
+  }
+  h1 {
+    margin: 0 0 4px;
+    font-size: 22px;
+    letter-spacing: 0.5px;
+  }
+  .sub {
+    color: var(--muted);
+    font-size: 13px;
+    margin-bottom: 20px;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: 16px;
+  }
+  .card {
+    background: var(--card);
+    border-radius: 14px;
+    padding: 18px 20px;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.25);
+  }
+  .video-card {
+    aspect-ratio: 16 / 10;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #1d2745, #0f1626);
+    position: relative;
+    overflow: hidden;
+  }
+  .video-placeholder {
+    color: var(--muted);
+    font-size: 14px;
+  }
+  .qr-overlay {
+    position: absolute;
+    bottom: 14px;
+    right: 14px;
+    background: #fff;
+    width: 64px;
+    height: 64px;
+    border-radius: 8px;
+    display: grid;
+    grid-template: repeat(5, 1fr) / repeat(5, 1fr);
+    padding: 6px;
+    gap: 2px;
+  }
+  .qr-overlay span { background: #000; }
+  .qr-overlay span:nth-child(2),
+  .qr-overlay span:nth-child(7),
+  .qr-overlay span:nth-child(13),
+  .qr-overlay span:nth-child(14),
+  .qr-overlay span:nth-child(19),
+  .qr-overlay span:nth-child(22) { background: transparent; }
+  h2 {
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--muted);
+    margin: 0 0 12px;
+  }
+  .state {
+    font-size: 26px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+  .dot {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--sun);
+    box-shadow: 0 0 14px var(--sun);
+  }
+  .row {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    font-size: 14px;
+  }
+  .row:last-child { border-bottom: none; }
+  .row .v { color: var(--muted); }
+  .controls {
+    display: flex;
+    gap: 8px;
+    margin-top: 16px;
+  }
+  .btn {
+    flex: 1;
+    border: 0;
+    border-radius: 10px;
+    padding: 10px 12px;
+    font-weight: 600;
+    cursor: pointer;
+    color: #fff;
+  }
+  .btn.start { background: var(--good); }
+  .btn.stop { background: var(--bad); }
+  .log {
+    margin-top: 16px;
+    font-family: ui-monospace, SFMono-Regular, monospace;
+    font-size: 12px;
+    color: var(--muted);
+    background: rgba(0, 0, 0, 0.25);
+    border-radius: 8px;
+    padding: 10px 12px;
+    max-height: 120px;
+    overflow: auto;
+  }
+  .log b { color: var(--accent); }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Sun / Cloud Signaler</h1>
+    <div class="sub">UI prototype — Practical Lab 1, Variant 6 (MAI)</div>
+
+    <div class="grid">
+      <div class="card video-card">
+        <div class="video-placeholder">[ live camera feed ]</div>
+        <div class="qr-overlay" title="Detected QR with payload START">
+          <span></span><span></span><span></span><span></span><span></span>
+          <span></span><span></span><span></span><span></span><span></span>
+          <span></span><span></span><span></span><span></span><span></span>
+          <span></span><span></span><span></span><span></span><span></span>
+          <span></span><span></span><span></span><span></span><span></span>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Current state</h2>
+        <div class="state"><span class="dot"></span> SUN — green light ON</div>
+
+        <h2>Telemetry</h2>
+        <div class="row"><span>Signaling</span>            <span class="v">enabled</span></div>
+        <div class="row"><span>Last QR command</span>      <span class="v">START</span></div>
+        <div class="row"><span>Mean sky brightness</span>  <span class="v">196 / 255</span></div>
+        <div class="row"><span>Mean sky saturation</span>  <span class="v">128 / 255</span></div>
+        <div class="row"><span>Frame rate</span>           <span class="v">~10 fps</span></div>
+
+        <div class="controls">
+          <button class="btn start">START</button>
+          <button class="btn stop">STOP</button>
+        </div>
+
+        <div class="log">
+          <b>12:04:01</b> app started<br>
+          <b>12:04:07</b> QR detected: START<br>
+          <b>12:04:08</b> ☀ SUN DETECTED — green light ON<br>
+          <b>12:04:42</b> ☁ CLOUDS DETECTED — yellow light ON<br>
+          <b>12:05:10</b> ☀ SUN DETECTED — green light ON
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
